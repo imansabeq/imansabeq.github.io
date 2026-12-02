@@ -92,7 +92,17 @@ a{text-decoration-color:var(--acc);text-underline-offset:3px}a:hover{color:var(-
   <div class="sk"><b>Mobile, web &amp; design</b><div class="tags"><span>Flutter</span><span>Android Studio</span><span>HTML</span><span>CSS</span><span>Figma</span></div></div>
   <div class="sk"><b>AI / ML &amp; data</b><div class="tags"><span>Scikit-learn</span><span>OpenCV</span><span>MediaPipe</span><span>AWS SageMaker</span><span>SQL Server</span><span>InfluxDB</span><span>Hadoop</span><span>Hive</span></div></div>
   <h2>Workspace</h2>
-  <figure class="shot"><canvas id="setup" role="img" aria-label="My desk: a laptop, a tablet and two monitors all running Kali Linux, with a mechanical keyboard and a wall of posters behind"></canvas><figcaption class="sub">Kali Linux on every screen. Tap the photo to pixelate it again.</figcaption></figure>
+  <figure class="shot">
+  <div class="shot-box">
+    <canvas id="setup" role="img" aria-label="My desk: a laptop, a tablet and two monitors all running Kali Linux, with a mechanical keyboard and a wall of posters behind"></canvas>
+    <button class="cord" id="lamp" type="button" aria-pressed="false" aria-label="Turn desk light on">
+      <span class="cord-chain"><span class="cord-line"></span><span class="cord-knob"></span></span>
+      <span class="cord-lbl" id="lamplbl">pull for light</span>
+    </button>
+  </div>
+  <figcaption class="sub">Kali Linux on every screen. Tap the photo to pixelate it again.</figcaption>
+  </figure>
+
   <h2>Experience</h2>
   <div class="grid">
     <div class="card"><h3>IoT Development Internship</h3><small>ITI · Aug 2025 · 102 hours</small><p>Built IoT apps with virtual sensors on the Master of Things platform. Capstone: an indoor positioning system for a children’s museum.</p></div>
