@@ -97,7 +97,10 @@ a{text-decoration-color:var(--acc);text-underline-offset:3px}a:hover{color:var(-
   <p><a href="https://linkedin.com/in/imansabeq">LinkedIn</a> · <a href="https://github.com/imansabeq">GitHub</a> · <a href="https://x.com/ImoOpss">X</a></p>
   <p class="sub"><a href="https://x.com/ImoOpss">@ImoOpss</a> — Documenting what I break, fix &amp; build in public.</p>
 </div>
-<canvas id="ft"></canvas>
+<div class="meadow">
+  <canvas id="ft"></canvas>
+  <div class="fnames" id="ftn" aria-hidden="true"></div>
+</div>
 <div class="gb"><p class="sub" id="gbh">tap the meadow to leave a flower ✿</p><div class="gbf" id="gbf" hidden><input id="gbn" maxlength="24" placeholder="Your name" aria-label="Your name"><button id="gbb" type="button">Leave a flower</button></div><div class="chips" id="gbl"></div></div>
 <canvas id="cat" width="22" height="16" aria-hidden="true"></canvas>
 <script>
@@ -298,10 +301,37 @@ const FIREBASE_CONFIG = {
   projectId: "iman-portfolio-bc2a7",
   appId: "1:82969256936:web:bb0ee993ad974c97b83a5d"
 };
-
 const $ = i => document.getElementById(i);
 const COL = ['#ff7aa8', '#ffd23f', '#9ad1ff', '#ffffff', '#c79bff'];
 const hash = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+
+function renderFlowerNames(list) {
+  const box = $('ftn'), ft = $('ft');
+  if (!box || !ft) return;
+  box.textContent = '';
+  const cw = ft.clientWidth || innerWidth;
+  const fw = Math.ceil(cw / 4);
+  const items = list.map(v => {
+    const sp = document.createElement('span');
+    sp.textContent = v.name;
+    box.appendChild(sp);
+    return { v, sp };
+  });
+  const placed = [];
+  items.forEach(({ v, sp }) => {
+    const w = sp.offsetWidth || (v.name.length * 7 + 14);
+    const xCanvas = (2 + v.fx * (fw - 4)) | 0;
+    let x = (xCanvas + 0.5) * (cw / fw);
+    x = Math.max(w / 2 + 4, Math.min(cw - w / 2 - 4, x));
+    let y = v.h * 4 + 14;
+    while (placed.some(p => Math.abs(p.x - x) < (p.w + w) / 2 + 4 && Math.abs(p.y - y) < 20) && y < 170) {
+      y += 20;
+    }
+    placed.push({ x, y, w });
+    sp.style.left = x.toFixed(1) + 'px';
+    sp.style.bottom = y + 'px';
+  });
+}
 
 async function firebaseBackend() {
   if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId) return null;
@@ -330,25 +360,28 @@ async function firebaseBackend() {
   try { b = await firebaseBackend(); } catch (e) { console.warn('Firebase unavailable', e); }
   if (!b) return;
 
-  let seen = null, first = true;
+  let seen = null, first = true, lastList = [];
   $('gbf').hidden = false;
   $('gbh').textContent = 'Leave a flower with your name. It stays in the meadow ✿';
 
   b.subscribe(docs => {
     const list = [], box = $('gbl'), now = seen || {}, next = {};
-    box.textContent = '';
+    if (box) box.textContent = '';
     docs.forEach(v => {
       const nm = String(v.name || '').slice(0, 24) || 'Someone';
       next[v.id] = 1;
       list.push({
+        name: nm,
         fx: Math.min(1, Math.max(0, +v.fx || 0)),
         h: 10 + ((+v.h || 0) % 16),
         c: COL[(+v.c || 0) % 5],
         born: (first || now[v.id]) ? -999 : performance.now()
       });
-      const sp = document.createElement('span');
-      sp.textContent = '✿ ' + nm;
-      box.appendChild(sp);
+      if (box) {
+        const sp = document.createElement('span');
+        sp.textContent = '✿ ' + nm;
+        box.appendChild(sp);
+      }
       if (v.id === b.id) {
         $('gbn').value = nm;
         $('gbb').textContent = 'Update my flower';
@@ -356,7 +389,15 @@ async function firebaseBackend() {
     });
     seen = next;
     first = false;
+    lastList = list;
     window.__meadow(list);
+    renderFlowerNames(list);
+  });
+
+  let rzTimer;
+  addEventListener('resize', () => {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(() => renderFlowerNames(lastList), 160);
   });
 
   $('gbb').addEventListener('click', async function () {
