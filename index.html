@@ -708,11 +708,10 @@ var LIGHT_SRC='workspace-light.jpg';
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reveal(){
   if(!im.complete||!im.naturalWidth)return;
-  c.width=1000;c.height=1000;
+  c.width=1000;c.height=Math.round(1000*im.height/im.width);
   var w=[10,16,26,42,68,110,180,300,1000],i=0,id=++run,t=document.createElement('canvas');
-  var side=Math.min(im.width,im.height),sx=(im.width-side)/2,sy=(im.height-side)/2;
-  (function step(){if(id!==run)return;var n=w[i];
-    t.width=n;t.height=n;t.getContext('2d').drawImage(im,sx,sy,side,side,0,0,n,n);
+  (function step(){if(id!==run)return;var n=w[i],h=Math.max(1,Math.round(n*im.height/im.width));
+    t.width=n;t.height=h;t.getContext('2d').drawImage(im,0,0,n,h);
     g.imageSmoothingEnabled=(n>=1000);g.drawImage(t,0,0,c.width,c.height);
     if(++i<w.length)setTimeout(step,calm?0:170)})();
 }
