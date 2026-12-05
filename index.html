@@ -82,7 +82,7 @@ a:hover{color:var(--acc);border-bottom-color:var(--acc)}
 .cord:hover .cord-lbl,.cord[aria-pressed="true"] .cord-lbl{color:var(--fg);border-color:var(--acc)}
 figcaption{margin:9px 2px 0;font-size:13px;color:var(--faint)}
 
-.foot{margin-top:56px;padding-top:0;font-size:14.5px;color:var(--muted)}
+.foot{margin-top:56px;padding-top:0;font-size:14.5px;color:var(--muted);text-align:center}
 .foot p{margin:0 0 6px}
 .foot .fl{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:13.5px}
 
@@ -346,7 +346,7 @@ section.enter:first-of-type{margin-top:0}
   <div class="fnames" id="ftn" aria-hidden="true"></div>
   <canvas id="cat" width="22" height="16" aria-hidden="true"></canvas>
 </div>
-<div class="gb"><p class="sub" id="gbh">tap the meadow to leave a flower ✿</p><div class="gbf" id="gbf" hidden><input id="gbn" maxlength="24" placeholder="Your name" aria-label="Your name"><button id="gbb" type="button">Leave a flower</button></div><div class="chips" id="gbl"></div><p class="sub" id="gbfoot" style="margin-top:14px">✿ leave a flower, it appears in the meadow</p></div>
+<div class="gb"><p class="sub" id="gbh">✿ leave a flower, it appears in the meadow</p><div class="gbf" id="gbf" hidden><input id="gbn" maxlength="24" placeholder="Your name" aria-label="Your name"><button id="gbb" type="button">Leave a flower</button></div><div class="chips" id="gbl"></div><p class="sub" id="gbfoot" style="margin-top:14px">tap any name to spot theirs ✿</p></div>
 
 </div>
 <script>/* Plane timing: first flight in 0.5–1.5s; 5–10s between flights. */
@@ -394,7 +394,9 @@ var taps=[],game=null,stars=[],W=0,H=0,last=0,spawn=0,lastTheme=root.getAttribut
 function size(){var r=cv.getBoundingClientRect();W=Math.max(1,r.width|0);H=Math.max(1,r.height|0);cv.width=W;cv.height=H}
 addEventListener('resize',size);size();
 new MutationObserver(function(){var th=root.getAttribute('data-theme');if(th===lastTheme)return;lastTheme=th;
-  if(game)return;var n=Date.now();taps=taps.filter(function(v){return n-v<4000});taps.push(n);
+  if(game)return;var n=Date.now();
+  if(n-(taps[taps.length-1]||0)>20000)taps=[];
+  taps.push(n);
   if(taps.length>=4)start()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 function start(){taps=[];size();game={end:performance.now()+15000,score:0};stars=[];spawn=0;last=performance.now();
   sc.textContent='\u2605 0';sc.hidden=false;cv.classList.add('on');requestAnimationFrame(tick)}
@@ -574,7 +576,7 @@ async function __gb(){
 
   let seen = null, first = true;
   $('gbf').hidden = false;
-  $('gbh').textContent = 'Leave a flower with your name · tap any name to spot theirs ✿';
+  $('gbh').textContent = '✿ leave a flower, it appears in the meadow';
 
   b.subscribe(docs => {
     const list = [], box = $('gbl'), now = seen || {}, next = {};
