@@ -29,7 +29,7 @@ canvas{display:block;width:100%;image-rendering:pixelated}
 .wrap{max-width:var(--col);margin:0 auto;padding:0 24px}
 
 .id{display:flex;align-items:center;gap:14px;margin:32px 0 16px}
-.av{width:78px;height:78px;border-radius:2px;border:1px solid var(--line);image-rendering:pixelated;flex:none;background:var(--card)}
+.av{width:78px;height:78px;border-radius:14px;border:1px solid var(--line);image-rendering:pixelated;flex:none;background:var(--card)}
 h1{font-size:21px;font-weight:500;margin:0;letter-spacing:-.022em;line-height:1.25}
 .role{margin:1px 0 0;color:var(--muted);font-size:14px}
 .status{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);margin:0 0 30px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
@@ -84,7 +84,7 @@ figcaption{margin:9px 2px 0;font-size:13px;color:var(--faint)}
 
 .foot{margin-top:56px;padding-top:0;font-size:14.5px;color:var(--muted)}
 .foot p{margin:0 0 6px}
-.foot .fl{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13.5px}
+.foot .fl{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:13.5px}
 
 .meadow{position:relative;margin-top:34px;padding-bottom:66px}
 #ft{height:192px;touch-action:pan-y;cursor:pointer}
@@ -346,7 +346,7 @@ section.enter:first-of-type{margin-top:0}
   <div class="fnames" id="ftn" aria-hidden="true"></div>
   <canvas id="cat" width="22" height="16" aria-hidden="true"></canvas>
 </div>
-<div class="gb"><p class="sub" id="gbh">tap the meadow to leave a flower ✿</p><div class="gbf" id="gbf" hidden><input id="gbn" maxlength="24" placeholder="Your name" aria-label="Your name"><button id="gbb" type="button">Leave a flower</button></div><div class="chips" id="gbl"></div></div>
+<div class="gb"><p class="sub" id="gbh">tap the meadow to leave a flower ✿</p><div class="gbf" id="gbf" hidden><input id="gbn" maxlength="24" placeholder="Your name" aria-label="Your name"><button id="gbb" type="button">Leave a flower</button></div><div class="chips" id="gbl"></div><p class="sub" id="gbfoot" style="margin-top:14px">✿ leave a flower, it appears in the meadow</p></div>
 
 </div>
 <script>/* Plane timing: first flight in 0.5–1.5s; 5–10s between flights. */
@@ -395,7 +395,7 @@ function size(){var r=cv.getBoundingClientRect();W=Math.max(1,r.width|0);H=Math.
 addEventListener('resize',size);size();
 new MutationObserver(function(){var th=root.getAttribute('data-theme');if(th===lastTheme)return;lastTheme=th;
   if(game)return;var n=Date.now();taps=taps.filter(function(v){return n-v<4000});taps.push(n);
-  if(taps.length>=3)start()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  if(taps.length>=4)start()}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 function start(){taps=[];size();game={end:performance.now()+15000,score:0};stars=[];spawn=0;last=performance.now();
   sc.textContent='\u2605 0';sc.hidden=false;cv.classList.add('on');requestAnimationFrame(tick)}
 function stop(){var n=game.score;game=null;stars=[];cv.classList.remove('on');g.clearRect(0,0,W,H);
