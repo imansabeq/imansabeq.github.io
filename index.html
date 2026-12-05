@@ -92,9 +92,11 @@ figcaption{margin:9px 2px 0;font-size:13px;color:var(--faint)}
 .fnames span{position:absolute;transform:translateX(-50%);font-size:11px;line-height:1.3;padding:2px 8px;background:var(--card);border:1px solid var(--line);color:var(--fg);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.28)}
 #cat{position:absolute;left:0;bottom:66px;width:88px;height:64px;image-rendering:pixelated;pointer-events:none;z-index:20;will-change:transform}
 
+
 .gb{max-width:var(--col);margin:0 auto;padding:0 22px 70px;text-align:center}
 .gb p{margin:0}
 .gb .sub{color:var(--faint);font-size:13px}
+.gbnote{font-size:12.5px;margin:2px 0 12px;text-align:left;color:var(--faint)}
 .gbf{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
 .gb input{font:inherit;font-size:14px;background:transparent;color:var(--fg);border:1px solid var(--line);padding:6px 10px;min-width:0;width:190px;border-radius:0}
 .gb input:focus-visible{outline:none;border-color:var(--fg)}
@@ -190,6 +192,27 @@ section.enter:first-of-type{margin-top:0}
 #gcv.on{pointer-events:auto;cursor:crosshair}
 .score{position:absolute;right:16px;top:14px;z-index:5;font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
 .score[hidden]{display:none}
+.story{max-width:58ch;margin:0 0 4px}
+  .story p{margin:0 0 12px;font-size:15px;line-height:1.62;color:var(--muted)}
+  .story p:first-child{font-size:16.5px;color:inherit}
+  .story p:last-child{margin-bottom:0}
+.gbtog>summary{cursor:pointer;font-size:13px;color:var(--faint);list-style:none;display:inline-flex;align-items:center;gap:7px;padding:4px 0}
+  .gbtog>summary::-webkit-details-marker{display:none}
+  .gbtog>summary::before{content:"\25B8";font-size:10px;line-height:1}
+  .gbtog[open]>summary::before{content:"\25BE"}
+  .gbtog[open]{margin-top:10px}
+
+
+.gb .gbcard{max-width:420px;margin:14px auto 0;background:transparent;border:0;padding:0;text-align:left;font-family:var(--mono);color:var(--fg)}
+.gb .gbcard .gbf{display:block;margin:0;text-align:left}
+.gb .gbcard .gbf[hidden]{display:none}
+.gb .gbcard input{width:100%;min-width:0;box-sizing:border-box;background:transparent;color:var(--fg);border:1px solid var(--line);padding:10px 12px;font-family:inherit;font-size:13.5px;border-radius:0}
+.gb .gbcard input:focus-visible{outline:none;border-color:var(--fg)}
+.gb .gbcard button{margin-top:10px;background:transparent;color:var(--fg);border:1px solid var(--line);padding:9px 16px;font-family:inherit;font-size:13.5px;cursor:pointer}
+.gb .gbcard button:hover{border-color:var(--fg)}
+.gb .gbcard .gbnote{font-size:12.5px;color:var(--faint);margin:12px 0 0}
+.gb .gbcard .chips{justify-content:flex-start;margin-top:16px;font-size:12px;gap:6px}
+.gb .gbcard .gbtap{font-size:12.5px;color:var(--faint);margin:16px 0 0;text-align:center}
 </style>
 <body>
 <div class="pixel-site"><div class="sky" aria-hidden="true"><canvas class="sky__canvas" data-sky="true"></canvas><canvas id="gcv" aria-hidden="true"></canvas><span class="score" id="score" hidden></span></div><div class="scenery" aria-hidden="true"><canvas class="scenery__canvas" data-scenery="true"></canvas></div>
@@ -205,8 +228,14 @@ section.enter:first-of-type{margin-top:0}
 
   <p class="status"><span class="dot"></span><span id="wx">--:--</span> in Cairo<span id="wxc"></span> · <span id="wxy">--:--</span> for you</p>
 
-  <p class="lede">Fresh software engineer working across Flutter, Python and the cloud. What I like most is getting a whole system running end to end, from the sensor on the board to the dashboard someone actually reads.</p>
-  <p class="lede muted">Internships in IoT and AI/ML, and now going deeper into Cloud &amp; DevOps.</p>
+  <div class="story">
+    <p>I'm a Software Technology graduate expanding into Cloud and going deep into DevOps. What I like most is getting a whole system running end to end, from the sensor on the board to the dashboard someone actually reads.</p>
+    <p>I owe that to <a href="https://nctu.edu.eg/">NCT</a>, New Cairo Technological University. My story started with curiosity: as a kid I wanted to understand every menu on a computer, what each error message meant, and how a machine actually interacts with us. After high school I looked for a path that let me learn this by building, not just reading, and that led me to the technological universities' hands-on model.</p>
+    <p>I transferred there for a bigger challenge, and it delivered. It was as demanding as people said, but from my first late night on a project I knew I was in the right place. The university gave me a real foundation across security, hardware, embedded systems, advanced coding, low-level languages, assembly, and IoT, and kept me close to how technology is actually evolving.</p>
+    <p>Along the way I built a water quality monitor and EduVerse, my graduation project. The water one I've gone back to and rebuilt properly, documenting every bug on the way, which turned out to be more fun than I expected.</p>
+    <p>Right now I'm going back to the basics on purpose: rebuilding my foundations, getting sharper on algorithms, and learning more about security and AI. I like being someone who keeps expanding and wants to know how different technologies actually work. I'm looking for a junior role where I can own something end to end.</p>
+    <p>Find my code on <a href="https://github.com/imansabeq">GitHub</a>, or reach me on <a href="https://linkedin.com/in/imansabeq">LinkedIn</a> or <a href="https://x.com/ImoOpss">X</a>.</p>
+  </div>
 
   <section class="enter" style="--s:1">
   <h2>Projects</h2>
@@ -330,13 +359,9 @@ section.enter:first-of-type{margin-top:0}
   </figure>
 
   <div class="foot">
-    <p>Open to junior software and cloud roles. Reach me at <a href="mailto:imansabeq@gmail.com">imansabeq@gmail.com</a>.</p>
-    <div class="fl">
-      <a href="CV.pdf">CV</a>
-      <a href="https://linkedin.com/in/imansabeq">LinkedIn</a>
-      <a href="https://github.com/imansabeq">GitHub</a>
-      <a href="https://x.com/ImoOpss">X</a>
-    </div>
+    <p>Open to junior software and cloud roles.</p>
+    <p>Reach me at <a href="mailto:imansabeq@gmail.com">imansabeq@gmail.com</a> or grab my <a href="CV.pdf">CV</a>.</p>
+    <p class="sub" id="visline" hidden><span id="visits"></span> visitors</p>
   </div>
 
 </main>
@@ -346,7 +371,7 @@ section.enter:first-of-type{margin-top:0}
   <div class="fnames" id="ftn" aria-hidden="true"></div>
   <canvas id="cat" width="22" height="16" aria-hidden="true"></canvas>
 </div>
-<div class="gb"><p class="sub" id="gbh">✿ leave a flower, it appears in the meadow</p><div class="gbf" id="gbf" hidden><input id="gbn" maxlength="24" placeholder="Your name" aria-label="Your name"><button id="gbb" type="button">Leave a flower</button></div><div class="chips" id="gbl"></div><p class="sub" id="gbfoot" style="margin-top:14px">tap any name to spot theirs ✿</p></div>
+<div class="gb"><details class="gbtog"><summary>leave a flower in the meadow</summary><div class="gbcard"><div class="gbf" id="gbf" hidden><input id="gbn" maxlength="24" placeholder="Name, optional and public" aria-label="Name, optional and public"><button id="gbb" type="button">plant a flower</button></div><p class="gbnote">One per visitor. A small hello for whoever comes next.</p><div class="chips" id="gbl"></div><p class="gbtap" id="gbfoot">tap any name to spot theirs ✿</p></div></details></div>
 
 </div>
 <script>/* Plane timing: first flight in 0.5–1.5s; 5–10s between flights. */
@@ -576,7 +601,6 @@ async function __gb(){
 
   let seen = null, first = true;
   $('gbf').hidden = false;
-  $('gbh').textContent = '✿ leave a flower, it appears in the meadow';
 
   b.subscribe(docs => {
     const list = [], box = $('gbl'), now = seen || {}, next = {};
@@ -606,7 +630,7 @@ async function __gb(){
       }
       if (v.id === b.id) {
         $('gbn').value = nm;
-        $('gbb').textContent = 'Update my flower';
+        $('gbb').textContent = 'update my flower';
       }
     });
     seen = next;
@@ -687,6 +711,20 @@ __ftEl.addEventListener('pointerdown',__boot,{passive:true});
       b.textContent=' · '+t+'°'+(s?' '+s:'');
     })
     .catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('visits'), line=document.getElementById('visline');
+  if(!el||!line) return;
+  var bump=true;
+  try{ bump = !sessionStorage.getItem('imv2'); sessionStorage.setItem('imv2','1'); }catch(e){}
+  var url='https://abacus.jasoncameron.dev/'+(bump?'hit':'get')+'/imansabeq-portfolio/visits';
+  fetch(url,{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var n=+j.value; if(!n) return;
+    el.textContent = n>=1000 ? (Math.round(n/100)/10).toString().replace('.0','')+'k' : String(n);
+    line.hidden=false;
+  }).catch(function(){});
 })();
 </script>
 </body>
