@@ -249,13 +249,8 @@ section.enter:first-of-type{margin-top:0}
 
   <p class="status"><span class="dot"></span><span id="wx">--:--</span> in Cairo<span id="wxc"></span> · <span id="wxy">--:--</span> for you</p>
 
-  <div class="story">
+  <div class="story story--lead">
     <p>I'm a Software Technology graduate expanding into Cloud and going deep into DevOps. What I like most is getting a whole system running end to end, from the sensor on the board to the dashboard someone actually reads.</p>
-    <p>I owe that to <a href="https://nctu.edu.eg/">NCT</a>, New Cairo Technological University. My story started with curiosity: as a kid I wanted to understand every menu on a computer, what each error message meant, and how a machine actually interacts with us. After high school I looked for a path that let me learn this by building, not just reading, and that led me to the technological universities' hands-on model.</p>
-    <p>I transferred there for a bigger challenge, and it delivered. It was as demanding as people said, but from my first late night on a project I knew I was in the right place. The university gave me a real foundation across security, hardware, embedded systems, advanced coding, low-level languages, assembly, and IoT, and kept me close to how technology is actually evolving.</p>
-    <p>Along the way I built a water quality monitor and EduVerse, my graduation project. The water one I've gone back to and rebuilt properly, documenting every bug on the way, which turned out to be more fun than I expected.</p>
-    <p>Right now I'm going back to the basics on purpose: rebuilding my foundations, getting sharper on algorithms, and learning more about security and AI. This isn't indecision, it's a standard. I'm earning the right to call myself a tech. I'm looking for a junior role where I can own something end to end.</p>
-    <p>Find my code on <a href="https://github.com/imansabeq">GitHub</a>, or reach me on <a href="https://linkedin.com/in/imansabeq">LinkedIn</a> or <a href="https://x.com/ImoOpss">X</a>.</p>
   </div>
 
   <section class="enter" style="--s:1">
@@ -284,6 +279,14 @@ section.enter:first-of-type{margin-top:0}
 
   </div>
   </section>
+
+  <div class="story story--rest">
+    <p>I owe that to <a href="https://nctu.edu.eg/">NCT</a>, New Cairo Technological University. My story started with curiosity: as a kid I wanted to understand every menu on a computer, what each error message meant, and how a machine actually interacts with us. After high school I looked for a path that let me learn this by building, not just reading, and that led me to the technological universities' hands-on model.</p>
+    <p>I transferred there for a bigger challenge, and it delivered. It was as demanding as people said, but from my first late night on a project I knew I was in the right place. The university gave me a real foundation across security, hardware, embedded systems, advanced coding, low-level languages, assembly, and IoT, and kept me close to how technology is actually evolving.</p>
+    <p>Along the way I built a water quality monitor and EduVerse, my graduation project. The water one I've gone back to and rebuilt properly, documenting every bug on the way, which turned out to be more fun than I expected.</p>
+    <p>Right now I'm going back to the basics on purpose: rebuilding my foundations, getting sharper on algorithms, and learning more about security and AI. This isn't indecision, it's a standard. I'm earning the right to call myself a tech. I'm looking for a junior role where I can own something end to end.</p>
+    <p>Find my code on <a href="https://github.com/imansabeq">GitHub</a>, or reach me on <a href="https://linkedin.com/in/imansabeq">LinkedIn</a> or <a href="https://x.com/ImoOpss">X</a>.</p>
+  </div>
 
   <section class="enter" style="--s:2">
   <h2>Work</h2>
@@ -748,5 +751,85 @@ __ftEl.addEventListener('pointerdown',__boot,{passive:true});
   }).catch(function(){});
 })();
 </script>
+
+<style id="story-tw-css">
+/* story typewriter: per-character reveal, blinking block cursor at the write head */
+.story p.tw span{opacity:0}
+.story p.tw span.tw-on{opacity:1}
+.story p.tw span.tw-cur{position:relative}
+.story p.tw span.tw-cur::after{content:"";position:absolute;left:100%;top:.05em;width:.09em;height:1em;background:currentColor;animation:storytwc .7s steps(2) infinite}
+@keyframes storytwc{50%{opacity:0}}
+/* the second half of the story now sits below Projects: keep body text size and section rhythm */
+.story--rest{margin-top:46px;margin-bottom:46px}
+.story--rest p:first-child{font-size:15px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){
+  .story p.tw span{opacity:1!important}
+  .story p.tw span.tw-cur::after{display:none}
+}
+</style>
+
+<script id="story-tw-js">
+(function(){
+  var paragraphs=Array.from(document.querySelectorAll('.story--rest p'));
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!paragraphs.length||reduced.matches||!('IntersectionObserver' in window))return;
+  var segmenter=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+  var queue=[],active=null,cursor=null,frame=null,ready=false;
+  function chars(text){return segmenter?Array.from(segmenter.segment(text),function(x){return x.segment}):Array.from(text)}
+  paragraphs.forEach(function(p){
+    var walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),nodes=[],node;
+    while((node=walker.nextNode()))nodes.push(node);
+    var spans=[];
+    nodes.forEach(function(text){
+      var fragment=document.createDocumentFragment();
+      chars(text.nodeValue).forEach(function(character){
+        var span=document.createElement('span');span.textContent=character;
+        fragment.appendChild(span);spans.push(span);
+      });
+      text.parentNode.replaceChild(fragment,text);
+    });
+    p.classList.add('tw');
+    queue.push({p:p,spans:spans,k:0,seen:false,done:false,next:0});
+  });
+  function clearCursor(){if(cursor)cursor.classList.remove('tw-cur');cursor=null}
+  function finish(item){clearCursor();item.p.classList.remove('tw');item.done=true;active=null}
+  function delay(character){return /[.,;:!?]/.test(character)?119:17}
+  function tick(now){
+    frame=null;if(!active)return;
+    if(document.hidden){active.next=now+17;frame=requestAnimationFrame(tick);return}
+    var item=active;
+    if(now>=item.next){
+      clearCursor();
+      var span=item.spans[item.k++];span.classList.add('tw-on');span.classList.add('tw-cur');cursor=span;
+      item.next=now+delay(span.textContent);
+      if(item.k===item.spans.length){finish(item);pump();return}
+    }
+    frame=requestAnimationFrame(tick);
+  }
+  function pump(){
+    if(!ready||active)return;
+    for(var i=0;i<queue.length;i++){
+      var item=queue[i];if(item.done)continue;
+      var rect=item.p.getBoundingClientRect();
+      if(rect.bottom<0){finish(item);continue}
+      if(!item.seen)return;
+      active=item;item.next=performance.now();frame=requestAnimationFrame(tick);return;
+    }
+  }
+  var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting){
+      var item=queue.find(function(x){return x.p===entry.target});item.seen=true;observer.unobserve(entry.target);
+    }});pump();
+  },{threshold:0.12});
+  queue.forEach(function(item){observer.observe(item.p)});
+  reduced.addEventListener('change',function(event){if(!event.matches)return;
+    observer.disconnect();if(frame)cancelAnimationFrame(frame);
+    queue.forEach(function(item){finish(item)});
+  });
+  Promise.resolve(document.fonts&&document.fonts.ready).then(function(){setTimeout(function(){ready=true;pump()},450)});
+})();
+
+</script>
+
 </body>
 </html>
